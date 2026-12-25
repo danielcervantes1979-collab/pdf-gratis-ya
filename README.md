@@ -1,100 +1,84 @@
-# PDF Gratis Ya — sitio estático de herramientas PDF
+# Qrly — Tu QR, a tu estilo
 
-Sitio web gratuito, sin registro, con procesamiento 100% en el navegador (sin servidor de archivos). Preparado para alojarse gratis en GitHub + Vercel y, después de cumplir requisitos, mostrar anuncios de Google AdSense.
+Aplicación web full-stack para generar códigos QR estáticos sin registro, con panel de cliente API REST, portal Marca Blanca, pagos delegados a Stripe y facturación CFDI 4.0 (México).
 
-## Stack
+## Arquitectura del Proyecto
 
-- HTML + CSS + JavaScript plano (sin framework, sin compilación).
-- Librerías por CDN público (jsDelivr):
-  - `pdf-lib@1.17.1` — crear, combinar, rotar, proteger y numerar PDFs.
-  - `pdfjs-dist@3.11.174` — renderizar páginas (PDF a imagen y compresión ligera).
-  - `jspdf@2.5.2` — construir PDF desde imágenes.
-- Fuentes Google: Mulish (títulos) e Instrument Sans (texto).
-
-## Estructura
-
-```
-sitio-pdf-gratis-ya/
-├── index.html                     # Inicio (hub de herramientas + FAQ + espacios de anuncio)
-├── assets/
-│   ├── css/styles.css             # Sistema de diseño (tokens Stitch)
-│   └── js/
-│       ├── common.js               # Cookies, año del pie, utilidades compartidas
-│       └── tools.js                # Lógica de las 8 herramientas
-└── pages/
-    ├── dividir-pdf/index.html
-    ├── combinar-pdf/index.html
-    ├── girar-pdf/index.html
-    ├── proteger-pdf/index.html
-    ├── numerar-paginas/index.html
-    ├── pdf-a-imagen/index.html
-    ├── imagen-a-pdf/index.html
-    ├── comprimir-pdf/index.html
-    ├── privacidad/index.html
-    ├── terminos/index.html
-    ├── contacto/index.html
-    └── sobre-nosotros/index.html
+```text
+qrly/
+├── database/
+│   └── schema.sql                # Esquema PostgreSQL / Supabase de referencia
+├── src/
+│   ├── frontend/                 # Interfaz React + Tailwind + qr-code-styling + jsQR
+│   │   ├── components/           # QrStudio, Header, Footer, AdSenseSlot
+│   │   ├── context/              # AuthContext (JWT de acceso en memoria JS)
+│   │   ├── pages/                # AuthPage, PricingPage, ApiDocsPage, DashboardPage
+│   │   └── services/             # Cliente HTTP con rotación silenciosa de token
+│   ├── backend/                  # API REST Node.js + Express
+│   │   ├── controllers/          # Lógica de endpoints públicos, auth, cuenta, API keys y Stripe
+│   │   ├── middleware/           # Helmet, CORS estricto, Rate Limiting, Zod, Multer, JWT
+│   │   ├── routes/               # Rutas Express separadas por dominio
+│   │   ├── services/             # Persistencia cifrada, generación QR, Stripe + Facturapi
+│   │   └── utils/                # bcrypt, JWT, AES-256-GCM, sanitización y magic-bytes
+│   └── shared/                   # Tipos TypeScript y esquemas Zod compartidos
+├── server.ts                     # Punto de entrada Express + Vite
+├── .env.example                  # Plantilla de variables de entorno (sin secretos reales)
+└── .gitignore                    # Protege .env*, .data/ y uploads/
 ```
 
-## Ejecutar localmente
+## Instalación y ejecución local
 
-No se requiere build. Para evitar restricciones del navegador con archivos locales:
+1. **Instalar dependencias:**
+   ```bash
+   npm install
+   ```
+2. **Configurar variables de entorno:**
+   Copia `.env.example` a `.env` y completa las credenciales necesarias en tu entorno (nunca subas `.env` a Git):
+   ```bash
+   cp .env.example .env
+   ```
+3. **Ejecutar en modo desarrollo (puerto 3000):**
+   ```bash
+   npm run dev
+   ```
+4. **Compilar para producción:**
+   ```bash
+   npm run build
+   npm start
+   ```
 
-```bash
-cd sitio-pdf-gratis-ya
-python3 -m http.server 8080
-# abrir http://localhost:8080
-```
+## Configuración de Supabase / PostgreSQL (Producción)
 
-También basta con abrir `index.html` en el navegador para revisar el diseño; las herramientas que usan workers de PDF.js se recomiendan probar con el servidor local.
+1. Crea un proyecto en Supabase o PostgreSQL administrado.
+2. Ejecuta el archivo `database/schema.sql` en el SQL Editor para crear las tablas `users`, `api_keys`, `subscriptions`, `qr_codes` y `white_label_settings`.
+3. Configura `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` únicamente en las variables de entorno del servidor.
 
-## Herramientas y estado
+## Configuración de Stripe y Webhook
 
-| Herramienta | Estado inicial | Lógica |
-|---|---|---|
-| Combinar PDF | Funcional | `initMerge` |
-| Girar PDF | Funcional | `initRotate` |
-| Proteger PDF | Implementada con cifrado AES-256 (R6) en el navegador; requiere `https` o `localhost` | `initLock` + módulo de cifrado |
-| Imagen a PDF | Funcional | `initImagesToPdf` |
-| Dividir PDF | Implementada (probar con rangos y grupos) | `initSplit` |
-| Numerar páginas | Implementada (probar posiciones y márgenes) | `initNumber` |
-| PDF a imagen | Implementada (probar memoria en móvil) | `initPdfToImage` |
-| Comprimir PDF (ligero) | Implementada con advertencia de texto no seleccionable | `initCompress` |
+1. En tu Dashboard de Stripe, obtén `STRIPE_SECRET_KEY` (modo test o live) y agrégala a las variables de entorno del servidor (nunca con prefijo `VITE_`).
+2. Crea un endpoint Webhook apuntando a:
+   ```text
+   https://tu-dominio.com/api/stripe-webhook
+   ```
+   Suscríbete a los eventos:
+   - `checkout.session.completed`
+   - `customer.subscription.updated`
+   - `customer.subscription.deleted`
+3. Copia el Signing Secret (`whsec_...`) a `STRIPE_WEBHOOK_SECRET`.
+4. Para pruebas locales con Stripe CLI:
+   ```bash
+   stripe listen --forward-to localhost:3000/api/stripe-webhook
+   ```
 
-Reglas de uso visibles en cada página: archivos muy grandes dependen de la memoria del dispositivo; la compresión ligera convierte páginas a imagen; no existe recuperación de contraseñas olvidadas.
+## Contenedores de Google AdSense
 
-> Nota importante: **Proteger PDF** usa la Web Crypto API (AES-256). El cifrado no se activa abriendo el archivo con doble clic (`file://`); debe probarse con el servidor local de arriba o directamente en la URL de Vercel (`https`).
+Los espacios reservados (`src/frontend/components/AdSenseSlot.tsx`) mantienen dimensiones fijas para evitar saltos visuales (`CLS = 0`). Al definir `VITE_ADSENSE_CLIENT_ID` en producción e incluir el script de AdSense en `index.html`, los slots renderizan automáticamente las etiquetas `<ins class="adsbygoogle">` sin alterar el diseño.
 
-## Espacios de anuncios (AdSense)
+## Lista de verificación de seguridad antes de producción
 
-Los puntos quedan marcados como `.ad-slot` (componente discreto, gris punteado) y comentarios `data-slot`:
-
-- Inicio: `home-hero`, `home-grid`, `footer-top`.
-- Cada herramienta: `tool-top`, `tool-body`.
-
-Reglas: bloque manual responsivo; nada dentro del panel de trabajo ni junto al botón de descarga; sin Auto Ads en la fase inicial; anuncios solo en páginas funcionales; banner de cookies y Política de privacidad antes de activar publicidad. El código real de AdSense se inserta después de la aprobación.
-
-## Despliegue en Vercel (gratis)
-
-1. Crear repositorio en GitHub y subir esta carpeta (raíz del proyecto).
-2. Vercel → Add New Project → importar el repositorio → Framework: **Other** (static) → Deploy.
-3. Verificar que las 8 páginas abren y que cada herramienta procesa un PDF de prueba.
-4. Conectar dominio propio solo después, si se decide.
-
-## Checklist previo a AdSense
-
-- [ ] HTTPS activo (lo da Vercel) y navegación sin enlaces rotos.
-- [ ] Páginas de Privacidad, Términos, Contacto y Sobre nosotros enlazadas del pie.
-- [ ] Política menciona cookies de Google AdSense/DoubleClick.
-- [ ] Banner de cookies funcional (acepta y recuerda la elección).
-- [ ] Cada herramienta con instrucciones, pasos y FAQ reales.
-- [ ] Diseño responsive revisado en móvil.
-- [ ] Search Console conectado y páginas enviadas al índice.
-- [ ] Código de verificación de AdSense en el encabezado; bloques de anuncios después de la aprobación.
-
-## Orden de fases
-
-1. Núcleo funcional + despliegue estático.
-2. Prueba de las 8 herramientas y ajuste de estados (archivo inválido, demasiado grande, error).
-3. Contenido SEO por herramienta y tráfico orgánico.
-4. Solicitud de AdSense; expansión a audio en fases posteriores.
+- [ ] Definir `JWT_SECRET` y `JWT_REFRESH_SECRET` aleatorios de al menos 64 caracteres en secretos del servidor.
+- [ ] Definir `ALLOWED_ORIGIN` con el dominio exacto HTTPS de tu frontend (nunca `*`).
+- [ ] Servir todo el sitio exclusivamente bajo HTTPS con certificado válido.
+- [ ] Si la app ya no se incrusta en un iframe, activar `frameguard` / `frame-ancestors 'self'` en `src/backend/middleware/security.middleware.ts`.
+- [ ] Verificar que `.env` y `.data/` permanecen fuera del repositorio Git.
+- [ ] Revisar los textos legales del Aviso de Privacidad conforme a la LFPDPPP con datos reales del responsable fiscal.
