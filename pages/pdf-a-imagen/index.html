@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF a JPG o PNG gratis — PDF Gratis Ya</title>
+<meta name="description" content="Convierte cada página de un PDF en imagen JPG o PNG en tu navegador, sin registro y sin enviar archivos a servidores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body data-tool="pdf2img">
+<header class="site"><div class="nav">
+  <a class="brand" href="../../index.html"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="2" width="20" height="22" rx="4" fill="#2D50D9"/><path d="M8 9h10M8 13h10M8 17h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>PDF Gratis Ya</a>
+  <nav class="nav-links"><a href="../../index.html#herramientas" class="active">Herramientas</a><a href="../privacidad/index.html">Privacidad</a><a href="../contacto/index.html">Contacto</a></nav>
+</div></header>
+
+<main>
+  <nav class="crumbs wrap"><a href="../../index.html">Inicio</a><span>›</span><a href="../../index.html#herramientas">Herramientas</a><span>›</span>PDF a imagen</nav>
+  <section class="tool-head wrap">
+    <h1>PDF a imagen (JPG / PNG)</h1>
+    <p class="desc">Exporta cada página como imagen útil para presentaciones, redes sociales o vistas rápidas, sin subir tu documento.</p>
+    <div class="badges"><span class="badge">● Gratis</span><span class="badge">✕ Sin registro</span><span class="badge">🛡 Procesado local</span></div>
+  </section>
+
+  <div class="ad-slot" data-slot="tool-top"><span class="tag">Espacio reservado · anuncio</span><small>Anuncio responsivo debajo del encabezado de la herramienta.</small></div>
+
+  <section class="wrap"><div class="workspace">
+    <div class="drop" id="img-drop">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4f6ef7" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-4 4 3 3-2 4 3"/></svg>
+      <div class="dl-title">Arrastra tu PDF aquí</div>
+      <div>O selecciónalo desde tu dispositivo</div>
+      <p><button class="btn small" type="button">Seleccionar archivo</button></p>
+    </div>
+    <input type="file" id="img-input" accept="application/pdf" hidden>
+    <div class="file-row" id="img-row" style="display:none">
+      <div class="meta"><b id="img-name"></b><span id="img-meta"></span></div>
+    </div>
+    <div class="options">
+      <label for="img-format">Formato</label>
+      <select id="img-format"><option value="JPG">JPG (archivo ligero)</option><option value="PNG">PNG (con transparencia y más detalle)</option></select>
+      <label for="img-scale">Calidad</label>
+      <select id="img-scale"><option value="1">Normal (96 dpi)</option><option value="1.5">Alta (144 dpi)</option></select>
+      <button class="btn" id="img-run" disabled>⬇ Convertir páginas</button>
+    </div>
+    <p class="hint">Cada página se descarga como una imagen individual; guarda los archivos desde la lista resultante.</p>
+    <div class="status" id="img-status"></div>
+    <div class="result" id="img-result"></div>
+    <p class="privacy-note">🛡 Tu archivo no sale de tu dispositivo.</p>
+  </div></section>
+
+  <div class="ad-slot" data-slot="tool-body"><span class="tag">Espacio reservado · anuncio</span><small>Debajo del panel de trabajo, antes de los pasos de uso.</small></div>
+
+  <section class="section wrap">
+    <div class="section-head"><h2>Cómo usarla en 3 pasos</h2></div>
+    <div class="how">
+      <div class="step"><div class="num">1</div><h3>Sube el PDF</h3><p>Arrastra el documento al panel.</p></div>
+      <div class="step"><div class="num">2</div><h3>Elige formato y calidad</h3><p>JPG para peso ligero, PNG para mayor nitidez.</p></div>
+      <div class="step"><div class="num">3</div><h3>Descarga las imágenes</h3><p>Guarda página por página desde la lista.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head"><h2>Preguntas frecuentes</h2></div>
+    <details class="faq" open><summary>¿Extrae también el texto?</summary><p>No: esta herramienta rasteriza (dibuja) cada página como imagen; el texto ya no se puede seleccionar. Para conservar texto, usa las herramientas de edición de PDF.</p></details>
+    <details class="faq"><summary>¿Cuál es la diferencia entre JPG y PNG?</summary><p>JPG pesa menos y es ideal para compartir; PNG conserva bordos más nítidos y admite transparencia, aunque pesa más.</p></details>
+    <details class="faq"><summary>¿Hay límite de páginas?</summary><p>No hay límite diario, pero documentos muy largos tardan más y usan memoria del dispositivo; procesa por partes si el navegador se cierra.</p></details>
+    <details class="faq"><summary>¿El PDF sube a internet?</summary><p>No. La conversión ocurre localmente con el motor de PDF.js en tu navegador.</p></details>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head"><h2>Herramientas relacionadas</h2></div>
+    <div class="related">
+      <article class="card"><h3>Imagen a PDF</h3><p>Convierte fotos de vuelta a PDF.</p><a class="go" href="../imagen-a-pdf/index.html">Abrir herramienta <span>→</span></a></article>
+      <article class="card"><h3>Comprimir PDF</h3><p>Reduce el peso del documento.</p><a class="go" href="../comprimir-pdf/index.html">Abrir herramienta <span>→</span></a></article>
+      <article class="card"><h3>Dividir PDF</h3><p>Exporta solo las páginas que necesitas.</p><a class="go" href="../dividir-pdf/index.html">Abrir herramienta <span>→</span></a></article>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap foot">
+  <a class="brand" href="../../index.html"><svg width="22" height="22" viewBox="0 0 26 26" fill="none"><rect x="3" y="2" width="20" height="22" rx="4" fill="#4f6ef7"/><path d="M8 9h10M8 13h10M8 17h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>PDF Gratis Ya</a>
+  <div><a href="../privacidad/index.html">Privacidad</a><a href="../terminos/index.html">Términos</a><a href="../contacto/index.html">Contacto</a><a href="../sobre-nosotros/index.html">Sobre nosotros</a></div>
+  <div class="copy">© <span data-year>2026</span> PDF Gratis Ya — Herramientas gratuitas en línea.</div>
+</div></footer>
+
+<div class="cookie" id="cookie-banner"><span>Este sitio usa cookies técnicas y, en su versión final, cookies de anuncios de Google (AdSense). Puedes continuar navegando si estás de acuerdo.</span><button id="cookie-accept">Aceptar</button></div>
+<script src="https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="../../assets/js/tools.js"></script>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numerar páginas de PDF gratis — PDF Gratis Ya</title>
+<meta name="description" content="Añade números de página a un PDF eligiendo posición y tamaño, directamente en tu navegador, sin registro y sin subir el archivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/styles.css">
+</head>
+<body data-tool="number">
+<header class="site"><div class="nav">
+  <a class="brand" href="../../index.html"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="2" width="20" height="22" rx="4" fill="#2D50D9"/><path d="M8 9h10M8 13h10M8 17h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>PDF Gratis Ya</a>
+  <nav class="nav-links"><a href="../../index.html#herramientas" class="active">Herramientas</a><a href="../privacidad/index.html">Privacidad</a><a href="../contacto/index.html">Contacto</a></nav>
+</div></header>
+
+<main>
+  <nav class="crumbs wrap"><a href="../../index.html">Inicio</a><span>›</span><a href="../../index.html#herramientas">Herramientas</a><span>›</span>Numerar páginas</nav>
+  <section class="tool-head wrap">
+    <h1>Numerar páginas de PDF</h1>
+    <p class="desc">Inserta números consecutivos en todas las páginas, con posición y tamaño ajustables, sin instalar programas.</p>
+    <div class="badges"><span class="badge">● Gratis</span><span class="badge">✕ Sin registro</span><span class="badge">🛡 Procesado local</span></div>
+  </section>
+
+  <div class="ad-slot" data-slot="tool-top"><span class="tag">Espacio reservado · anuncio</span><small>Anuncio responsivo debajo del encabezado de la herramienta.</small></div>
+
+  <section class="wrap"><div class="workspace">
+    <div class="drop" id="number-drop">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4f6ef7" stroke-width="1.6"><path d="M4 20h16M6 16l4-9 4 5 3-7"/></svg>
+      <div class="dl-title">Arrastra tu PDF aquí</div>
+      <div>O selecciónalo desde tu dispositivo</div>
+      <p><button class="btn small" type="button">Seleccionar archivo</button></p>
+    </div>
+    <input type="file" id="number-input" accept="application/pdf" hidden>
+    <div class="file-row" id="number-row" style="display:none">
+      <div class="meta"><b id="number-name"></b><span id="number-meta"></span></div>
+    </div>
+    <div class="options">
+      <label for="number-pos">Posición</label>
+      <select id="number-pos">
+        <option value="br">Inferior derecha</option>
+        <option value="bl">Inferior izquierda</option>
+        <option value="bc">Inferior centro</option>
+        <option value="tr">Superior derecha</option>
+        <option value="tl">Superior izquierda</option>
+        <option value="tc">Superior centro</option>
+      </select>
+      <label for="number-size">Tamaño</label>
+      <input type="number" id="number-size" min="8" max="28" value="12" style="width:90px">
+      <label for="number-margin">Margen (px)</label>
+      <input type="number" id="number-margin" min="12" max="80" value="28" style="width:100px">
+      <button class="btn" id="number-run" disabled>⬇ Numerar y descargar</button>
+    </div>
+    <div class="status" id="number-status"></div>
+    <div class="result" id="number-result"></div>
+    <p class="privacy-note">🛡 Tu archivo no sale de tu dispositivo.</p>
+  </div></section>
+
+  <div class="ad-slot" data-slot="tool-body"><span class="tag">Espacio reservado · anuncio</span><small>Debajo del panel de trabajo, antes de los pasos de uso.</small></div>
+
+  <section class="section wrap">
+    <div class="section-head"><h2>Cómo usarla en 3 pasos</h2></div>
+    <div class="how">
+      <div class="step"><div class="num">1</div><h3>Sube el PDF</h3><p>Arrastra el documento al panel.</p></div>
+      <div class="step"><div class="num">2</div><h3>Ajusta el estilo</h3><p>Elige posición, tamaño y margen del número.</p></div>
+      <div class="step"><div class="num">3</div><h3>Descarga</h3><p>Obtén el PDF con la numeración lista.</p></div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head"><h2>Preguntas frecuentes</h2></div>
+    <details class="faq" open><summary>¿Los números empiezan en 1?</summary><p>Sí, la primera página recibe el número 1 y la secuencia avanza en orden.</p></details>
+    <details class="faq"><summary>¿Se modifica el contenido original?</summary><p>Solo se agrega una capa de texto numérico; el resto del documento no se altera.</p></details>
+    <details class="faq"><summary>¿Puedo numerar solo algunas páginas?</summary><p>La versión actual numera todo el documento; primero divide o extrae las páginas deseadas con la herramienta Dividir PDF.</p></details>
+    <details class="faq"><summary>¿El archivo sube a un servidor?</summary><p>No. Todo se dibuja localmente en tu navegador.</p></details>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head"><h2>Herramientas relacionadas</h2></div>
+    <div class="related">
+      <article class="card"><h3>Dividir PDF</h3><p>Extrae páginas antes de numerar.</p><a class="go" href="../dividir-pdf/index.html">Abrir herramienta <span>→</span></a></article>
+      <article class="card"><h3>Combinar PDF</h3><p>Une documentos con numeración uniforme.</p><a class="go" href="../combinar-pdf/index.html">Abrir herramienta <span>→</span></a></article>
+      <article class="card"><h3>Girar PDF</h3><p>Corrige orientación antes de imprimir.</p><a class="go" href="../girar-pdf/index.html">Abrir herramienta <span>→</span></a></article>
+    </div>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap foot">
+  <a class="brand" href="../../index.html"><svg width="22" height="22" viewBox="0 0 26 26" fill="none"><rect x="3" y="2" width="20" height="22" rx="4" fill="#4f6ef7"/><path d="M8 9h10M8 13h10M8 17h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>PDF Gratis Ya</a>
+  <div><a href="../privacidad/index.html">Privacidad</a><a href="../terminos/index.html">Términos</a><a href="../contacto/index.html">Contacto</a><a href="../sobre-nosotros/index.html">Sobre nosotros</a></div>
+  <div class="copy">© <span data-year>2026</span> PDF Gratis Ya — Herramientas gratuitas en línea.</div>
+</div></footer>
+
+<div class="cookie" id="cookie-banner"><span>Este sitio usa cookies técnicas y, en su versión final, cookies de anuncios de Google (AdSense). Puedes continuar navegando si estás de acuerdo.</span><button id="cookie-accept">Aceptar</button></div>
+<script src="https://fastly.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="../../assets/js/tools.js"></script>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>

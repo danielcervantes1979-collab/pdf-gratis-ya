@@ -1,0 +1,100 @@
+# PDF Gratis Ya — sitio estático de herramientas PDF
+
+Sitio web gratuito, sin registro, con procesamiento 100% en el navegador (sin servidor de archivos). Preparado para alojarse gratis en GitHub + Vercel y, después de cumplir requisitos, mostrar anuncios de Google AdSense.
+
+## Stack
+
+- HTML + CSS + JavaScript plano (sin framework, sin compilación).
+- Librerías por CDN público (jsDelivr):
+  - `pdf-lib@1.17.1` — crear, combinar, rotar, proteger y numerar PDFs.
+  - `pdfjs-dist@3.11.174` — renderizar páginas (PDF a imagen y compresión ligera).
+  - `jspdf@2.5.2` — construir PDF desde imágenes.
+- Fuentes Google: Mulish (títulos) e Instrument Sans (texto).
+
+## Estructura
+
+```
+sitio-pdf-gratis-ya/
+├── index.html                     # Inicio (hub de herramientas + FAQ + espacios de anuncio)
+├── assets/
+│   ├── css/styles.css             # Sistema de diseño (tokens Stitch)
+│   └── js/
+│       ├── common.js               # Cookies, año del pie, utilidades compartidas
+│       └── tools.js                # Lógica de las 8 herramientas
+└── pages/
+    ├── dividir-pdf/index.html
+    ├── combinar-pdf/index.html
+    ├── girar-pdf/index.html
+    ├── proteger-pdf/index.html
+    ├── numerar-paginas/index.html
+    ├── pdf-a-imagen/index.html
+    ├── imagen-a-pdf/index.html
+    ├── comprimir-pdf/index.html
+    ├── privacidad/index.html
+    ├── terminos/index.html
+    ├── contacto/index.html
+    └── sobre-nosotros/index.html
+```
+
+## Ejecutar localmente
+
+No se requiere build. Para evitar restricciones del navegador con archivos locales:
+
+```bash
+cd sitio-pdf-gratis-ya
+python3 -m http.server 8080
+# abrir http://localhost:8080
+```
+
+También basta con abrir `index.html` en el navegador para revisar el diseño; las herramientas que usan workers de PDF.js se recomiendan probar con el servidor local.
+
+## Herramientas y estado
+
+| Herramienta | Estado inicial | Lógica |
+|---|---|---|
+| Combinar PDF | Funcional | `initMerge` |
+| Girar PDF | Funcional | `initRotate` |
+| Proteger PDF | Implementada con cifrado AES-256 (R6) en el navegador; requiere `https` o `localhost` | `initLock` + módulo de cifrado |
+| Imagen a PDF | Funcional | `initImagesToPdf` |
+| Dividir PDF | Implementada (probar con rangos y grupos) | `initSplit` |
+| Numerar páginas | Implementada (probar posiciones y márgenes) | `initNumber` |
+| PDF a imagen | Implementada (probar memoria en móvil) | `initPdfToImage` |
+| Comprimir PDF (ligero) | Implementada con advertencia de texto no seleccionable | `initCompress` |
+
+Reglas de uso visibles en cada página: archivos muy grandes dependen de la memoria del dispositivo; la compresión ligera convierte páginas a imagen; no existe recuperación de contraseñas olvidadas.
+
+> Nota importante: **Proteger PDF** usa la Web Crypto API (AES-256). El cifrado no se activa abriendo el archivo con doble clic (`file://`); debe probarse con el servidor local de arriba o directamente en la URL de Vercel (`https`).
+
+## Espacios de anuncios (AdSense)
+
+Los puntos quedan marcados como `.ad-slot` (componente discreto, gris punteado) y comentarios `data-slot`:
+
+- Inicio: `home-hero`, `home-grid`, `footer-top`.
+- Cada herramienta: `tool-top`, `tool-body`.
+
+Reglas: bloque manual responsivo; nada dentro del panel de trabajo ni junto al botón de descarga; sin Auto Ads en la fase inicial; anuncios solo en páginas funcionales; banner de cookies y Política de privacidad antes de activar publicidad. El código real de AdSense se inserta después de la aprobación.
+
+## Despliegue en Vercel (gratis)
+
+1. Crear repositorio en GitHub y subir esta carpeta (raíz del proyecto).
+2. Vercel → Add New Project → importar el repositorio → Framework: **Other** (static) → Deploy.
+3. Verificar que las 8 páginas abren y que cada herramienta procesa un PDF de prueba.
+4. Conectar dominio propio solo después, si se decide.
+
+## Checklist previo a AdSense
+
+- [ ] HTTPS activo (lo da Vercel) y navegación sin enlaces rotos.
+- [ ] Páginas de Privacidad, Términos, Contacto y Sobre nosotros enlazadas del pie.
+- [ ] Política menciona cookies de Google AdSense/DoubleClick.
+- [ ] Banner de cookies funcional (acepta y recuerda la elección).
+- [ ] Cada herramienta con instrucciones, pasos y FAQ reales.
+- [ ] Diseño responsive revisado en móvil.
+- [ ] Search Console conectado y páginas enviadas al índice.
+- [ ] Código de verificación de AdSense en el encabezado; bloques de anuncios después de la aprobación.
+
+## Orden de fases
+
+1. Núcleo funcional + despliegue estático.
+2. Prueba de las 8 herramientas y ajuste de estados (archivo inválido, demasiado grande, error).
+3. Contenido SEO por herramienta y tráfico orgánico.
+4. Solicitud de AdSense; expansión a audio en fases posteriores.
