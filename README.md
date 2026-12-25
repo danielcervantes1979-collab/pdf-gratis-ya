@@ -14,8 +14,11 @@ Sitio web gratuito, sin registro, con procesamiento 100% en el navegador (sin se
 ## Estructura
 
 ```
-sitio-pdf-gratis-ya/
+raíz del repositorio/
 ├── index.html                     # Inicio (hub de herramientas + FAQ + espacios de anuncio)
+├── favicon.svg                    # Ícono del sitio
+├── vercel.json                    # Encabezados de caché para assets (Vercel)
+├── robots.txt                     # Permiso de rastreo para buscadores
 ├── assets/
 │   ├── css/styles.css             # Sistema de diseño (tokens Stitch)
 │   └── js/
@@ -38,15 +41,14 @@ sitio-pdf-gratis-ya/
 
 ## Ejecutar localmente
 
-No se requiere build. Para evitar restricciones del navegador con archivos locales:
+No se requiere build. Desde la carpeta que contiene `index.html`:
 
 ```bash
-cd sitio-pdf-gratis-ya
-python3 -m http.server 8080
+python -m http.server 8080        # en Windows usa `python`; en macOS/Linux `python3`
 # abrir http://localhost:8080
 ```
 
-También basta con abrir `index.html` en el navegador para revisar el diseño; las herramientas que usan workers de PDF.js se recomiendan probar con el servidor local.
+También basta con abrir `index.html` en el navegador para revisar el diseño; las herramientas que usan Web Crypto o workers de PDF.js se recomiendan probar con el servidor local o en la URL pública de Vercel.
 
 ## Herramientas y estado
 
