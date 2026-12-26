@@ -87,7 +87,7 @@
         if (mode === "extract") {
           var ranges = parseRanges($("split-ranges").value, state.pages);
           var out = await PDFLib.PDFDocument.create();
-          var pages = await out.copyPages(src.getPages(), ranges.map(function (n) { return n - 1; }));
+          var pages = await out.copyPages(src, ranges.map(function (n) { return n - 1; }));
           pages.forEach(function (p) { out.addPage(p); });
           var blob = await out.save();
           downloadBlob(new Blob([blob], { type: "application/pdf" }), "pdf-seleccion.pdf");
@@ -100,7 +100,7 @@
             var indexes = [];
             for (var j = s; j < Math.min(s + n, state.pages); j++) indexes.push(j);
             var doc = await PDFLib.PDFDocument.create();
-            var copied = await doc.copyPages(src.getPages(), indexes);
+            var copied = await doc.copyPages(src, indexes);
             copied.forEach(function (p) { doc.addPage(p); });
             var b = await doc.save();
             parts.push({ name: "parte-" + k + "-de-" + Math.ceil(state.pages / n) + ".pdf", blob: new Blob([b], { type: "application/pdf" }) });
@@ -155,7 +155,7 @@
         var merged = await PDFLib.PDFDocument.create();
         for (var i = 0; i < files.length; i++) {
           var src = await PDFLib.PDFDocument.load(await files[i].arrayBuffer(), { ignoreEncryption: true });
-          var pages = await merged.copyPages(src.getPages());
+          var pages = await merged.copyPages(src, src.getPageIndices());
           pages.forEach(function (p) { merged.addPage(p); });
         }
         var out = await merged.save();
@@ -185,7 +185,7 @@
       setStatus("rotate-status", "Girando páginas…");
       try {
         var doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { ignoreEncryption: true });
-        doc.getPages().forEach(function (p) { p.setRotation(deg); });
+        doc.getPages().forEach(function (p) { p.setRotation(PDFLib.degrees(deg)); });
         var out = await doc.save();
         downloadBlob(new Blob([out], { type: "application/pdf" }), "pdf-girado-" + deg + ".pdf");
         showResult("rotate-result", "Descarga lista: <b>pdf-girado-" + deg + ".pdf</b>");
