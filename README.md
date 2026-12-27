@@ -58,8 +58,8 @@ También basta con abrir `index.html` en el navegador para revisar el diseño; l
 | Girar PDF | Funcional | `initRotate` |
 | Proteger PDF | Implementada con cifrado AES-256 (R6) en el navegador; requiere `https` o `localhost` | `initLock` + módulo de cifrado |
 | Imagen a PDF | Funcional | `initImagesToPdf` |
-| Dividir PDF | Implementada (probar con rangos y grupos) | `initSplit` |
-| Numerar páginas | Implementada (probar posiciones y márgenes) | `initNumber` |
+| Dividir PDF | Verificada en prueba automática: rangos `1-3, 5` y grupos de N páginas | `initSplit` |
+| Numerar páginas | Verificada en prueba automática: 6 posiciones, tamaño y margen | `initNumber` |
 | PDF a imagen | Implementada (probar memoria en móvil) | `initPdfToImage` |
 | Comprimir PDF (ligero) | Implementada con advertencia de texto no seleccionable | `initCompress` |
 
