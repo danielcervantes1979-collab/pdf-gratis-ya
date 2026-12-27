@@ -54,14 +54,14 @@ También basta con abrir `index.html` en el navegador para revisar el diseño; l
 
 | Herramienta | Estado inicial | Lógica |
 |---|---|---|
-| Combinar PDF | Funcional | `initMerge` |
-| Girar PDF | Funcional | `initRotate` |
-| Proteger PDF | Implementada con cifrado AES-256 (R6) en el navegador; requiere `https` o `localhost` | `initLock` + módulo de cifrado |
-| Imagen a PDF | Funcional | `initImagesToPdf` |
-| Dividir PDF | Verificada en prueba automática: rangos `1-3, 5` y grupos de N páginas | `initSplit` |
-| Numerar páginas | Verificada en prueba automática: 6 posiciones, tamaño y margen | `initNumber` |
-| PDF a imagen | Activa; rasteriza páginas a JPG/PNG con PDF.js; advertencia de memoria en páginas largas | `initPdfToImage` |
-| Comprimir PDF (ligero) | Activa; re-rasteriza páginas a JPEG con calidad equilibrada (1.15× / 0.76) o alta (1.5× / 0.85); avisa si el PDF de texto no reduce; el texto deja de ser seleccionable | `initCompress` |
+| Combinar PDF | Verificada en vivo: une dos o más PDFs | `initMerge` |
+| Girar PDF | Verificada en vivo: 90°, 180° y 270° | `initRotate` |
+| Proteger PDF | Verificada en vivo; cifrado AES-256 (R6) en el navegador; requiere `https` o `localhost` | `initLock` + módulo de cifrado |
+| Imagen a PDF | Verificada en vivo; empaqueta JPG/PNG en páginas A4 | `initImagesToPdf` |
+| Dividir PDF | Verificada en vivo: rangos `1-3, 5` y grupos de N páginas | `initSplit` |
+| Numerar páginas | Verificada en vivo: 6 posiciones, tamaño y margen | `initNumber` |
+| PDF a imagen | Verificada en vivo: PNG y JPG legibles; rasteriza páginas y avisa sobre memoria en documentos largos | `initPdfToImage` |
+| Comprimir PDF (ligero) | Verificada en vivo: equilibrada 83 ppi / 86 KB; alta 108 ppi / 149 KB; avisa si un PDF de texto no reduce; el texto deja de ser seleccionable por diseño | `initCompress` |
 
 Reglas de uso visibles en cada página: archivos muy grandes dependen de la memoria del dispositivo; la compresión ligera convierte páginas a imagen; no existe recuperación de contraseñas olvidadas.
 
