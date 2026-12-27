@@ -39,9 +39,14 @@
       <div class="meta"><b id="compress-name"></b><span id="compress-meta"></span></div>
     </div>
     <div class="options">
+      <label for="compress-quality">Calidad</label>
+      <select id="compress-quality">
+        <option value="balanced">Equilibrada (recomendada)</option>
+        <option value="high">Alta calidad (archivo más pesado)</option>
+      </select>
       <button class="btn" id="compress-run" disabled>⬇ Comprimir y descargar</button>
     </div>
-    <p class="hint">Los resultados varían según el contenido. El PDF de salida no conserva texto seleccionable ni búsqueda; si necesitas mantener el texto, usa el archivo original.</p>
+    <p class="hint">Los resultados varían según el contenido. El PDF de salida no conserva texto seleccionable ni búsqueda; si necesitas mantener el texto, usa el archivo original. La opción “Alta calidad” evita que el texto salga borroso.</p>
     <div class="status" id="compress-status"></div>
     <div class="result" id="compress-result"></div>
     <p class="privacy-note">🛡 Tu archivo no sale de tu dispositivo.</p>

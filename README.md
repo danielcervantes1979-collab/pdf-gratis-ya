@@ -61,7 +61,7 @@ También basta con abrir `index.html` en el navegador para revisar el diseño; l
 | Dividir PDF | Verificada en prueba automática: rangos `1-3, 5` y grupos de N páginas | `initSplit` |
 | Numerar páginas | Verificada en prueba automática: 6 posiciones, tamaño y margen | `initNumber` |
 | PDF a imagen | Activa; rasteriza páginas a JPG/PNG con PDF.js; advertencia de memoria en páginas largas | `initPdfToImage` |
-| Comprimir PDF (ligero) | Activa; re-rasteriza páginas a JPEG ligero; el texto deja de ser seleccionable (aviso visible) | `initCompress` |
+| Comprimir PDF (ligero) | Activa; re-rasteriza páginas a JPEG con calidad equilibrada (1.15× / 0.76) o alta (1.5× / 0.85); avisa si el PDF de texto no reduce; el texto deja de ser seleccionable | `initCompress` |
 
 Reglas de uso visibles en cada página: archivos muy grandes dependen de la memoria del dispositivo; la compresión ligera convierte páginas a imagen; no existe recuperación de contraseñas olvidadas.
 

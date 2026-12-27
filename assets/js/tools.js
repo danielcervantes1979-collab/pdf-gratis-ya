@@ -19,7 +19,11 @@
     var el = $(id); if (!el) return;
     el.innerHTML = html; el.classList.add("show");
   }
-  function fmtMB(bytes) { return (bytes / 1048576).toFixed(1) + " MB"; }
+  function fmtMB(bytes) {
+    if (!bytes) return "0 KB";
+    if (bytes < 1048576) return Math.max(1, Math.round(bytes / 1024)) + " KB";
+    return (bytes / 1048576).toFixed(1) + " MB";
+  }
   function bindDrop(dropId, inputId, handler) {
     var drop = $(dropId), input = $(inputId);
     if (!drop || !input) return;
@@ -550,16 +554,22 @@
     $("compress-run").onclick = async function () {
       if (!state.bytes) return;
       try {
-        setStatus("compress-status", "Renderizando páginas en calidad ligera…");
+        var high = $("compress-quality") && $("compress-quality").value === "high";
+        var scale = high ? 1.5 : 1.15;
+        var quality = high ? 0.85 : 0.76;
+        setStatus("compress-status", "Renderizando páginas en calidad " + (high ? "alta" : "equilibrada") + "…");
         var pdf = await pdfjsLib.getDocument({ data: state.bytes.slice(0) }).promise;
         var out = await PDFLib.PDFDocument.create();
         for (var n = 1; n <= pdf.numPages; n++) {
           var page = await pdf.getPage(n);
-          var viewport = page.getViewport({ scale: 0.62 });
+          var viewport = page.getViewport({ scale: scale });
           var canvas = document.createElement("canvas");
           canvas.width = viewport.width; canvas.height = viewport.height;
-          await page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise;
-          var blob = await new Promise(function (res) { canvas.toBlob(res, "image/jpeg", 0.62); });
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+          var blob = await new Promise(function (res) { canvas.toBlob(res, "image/jpeg", quality); });
           var bytes = new Uint8Array(await blob.arrayBuffer());
           var dim = page.getViewport({ scale: 1 }).viewBox;
           var pg = out.addPage([dim[2], dim[3]]);
@@ -570,7 +580,9 @@
         var result = await out.save();
         downloadBlob(new Blob([result], { type: "application/pdf" }), "pdf-comprimido.pdf");
         var before = fmtMB(state.size), after = fmtMB(result.length);
-        showResult("compress-result", "Descarga lista: <b>pdf-comprimido.pdf</b>. Peso anterior " + before + " → resultado " + after + ".");
+        var label = high ? "alta calidad" : "calidad equilibrada";
+        var note = result.length > state.size ? " No se redujo: este documento es principalmente texto; la versión imagen pesa más y conviene conservar el original." : "";
+        showResult("compress-result", "Descarga lista: <b>pdf-comprimido.pdf</b> (" + label + "). Peso anterior " + before + " → resultado " + after + "." + note);
         setStatus("compress-status", "Listo. Recuerda: el resultado es imagen por página (ya no se puede seleccionar texto).", "ok");
       } catch (e) { setStatus("compress-status", "No se pudo comprimir: " + e.message, "err"); }
     };
