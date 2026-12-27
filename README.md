@@ -5,6 +5,7 @@ Sitio web gratuito, sin registro, con procesamiento 100% en el navegador (sin se
 ## Stack
 
 - HTML + CSS + JavaScript plano (sin framework, sin compilación).
+- Tema diurno/nocturno con botón superior y preferencia guardada en `localStorage`; no requiere cuenta ni servidor.
 - Librerías por CDN público (jsDelivr):
   - `pdf-lib@1.17.1` — crear, combinar, rotar, proteger y numerar PDFs.
   - `pdfjs-dist@3.11.174` — renderizar páginas (PDF a imagen y compresión ligera).
@@ -22,7 +23,7 @@ raíz del repositorio/
 ├── assets/
 │   ├── css/styles.css             # Sistema de diseño (tokens Stitch)
 │   └── js/
-│       ├── common.js               # Cookies, año del pie, utilidades compartidas
+│       ├── common.js               # Tema diurno/nocturno, cookies, año del pie y botón de contacto
 │       └── tools.js                # Lógica de las 8 herramientas
 └── pages/
     ├── dividir-pdf/index.html
