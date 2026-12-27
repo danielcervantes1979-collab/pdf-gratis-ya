@@ -71,12 +71,12 @@ Reglas de uso visibles en cada página: archivos muy grandes dependen de la memo
 
 ## Espacios de anuncios (AdSense)
 
-Los puntos quedan marcados como `.ad-slot` (componente discreto, gris punteado) y comentarios `data-slot`:
+Los puntos quedan marcados como `.ad-slot` con `data-slot`, pero están ocultos con CSS (`display:none`) mientras el sitio no tenga el estado `Ready`. Después de la aprobación se puede activar `body.ads-ready` o sustituir estos contenedores por bloques reales de anuncios.
 
 - Inicio: `home-hero`, `home-grid`, `footer-top`.
 - Cada herramienta: `tool-top`, `tool-body`.
 
-Reglas: bloque manual responsivo; nada dentro del panel de trabajo ni junto al botón de descarga; sin Auto Ads en la fase inicial; anuncios solo en páginas funcionales; banner de cookies y Política de privacidad antes de activar publicidad. El código real de AdSense se inserta después de la aprobación.
+Reglas: bloque manual responsivo; nada dentro del panel de trabajo ni junto al botón de descarga; sin Auto Ads en la fase inicial; anuncios solo en páginas funcionales; banner de cookies y Política de privacidad antes de activar publicidad. El código real de AdSense y el archivo `ads.txt` con el publisher ID se insertan después de recibir el ID desde el panel de AdSense.
 
 ## Despliegue en Vercel (gratis)
 
@@ -87,15 +87,22 @@ Reglas: bloque manual responsivo; nada dentro del panel de trabajo ni junto al b
 
 ## Checklist previo a AdSense
 
-- [x] HTTPS activo (lo da Vercel) y navegación sin enlaces rotos.
+- [x] HTTPS activo (lo da Vercel) y navegación validada sin enlaces rotos locales.
 - [x] Páginas de Privacidad, Términos, Contacto y Sobre nosotros enlazadas del pie.
-- [x] Política menciona cookies de Google AdSense/DoubleClick.
-- [x] Banner de cookies funcional (acepta y recuerda la elección).
-- [x] Cada herramienta con instrucciones, pasos y FAQ reales.
-- [x] Diseño responsive revisado en escritorio; prueba física de celular pendiente.
-- [x] `sitemap.xml` creado y referenciado desde `robots.txt`; falta conectar Search Console.
-- [ ] Search Console conectado y mapa enviado al índice.
-- [ ] Código de verificación de AdSense en el encabezado; bloques de anuncios después de la aprobación.
+- [x] Política menciona cookies de Google AdSense/DoubleClick y enlaces de configuración de anuncios/opt-out.
+- [x] Banner de cookies funcional (acepta y recuerda la elección); no sustituye un CMP certificado regional hasta que AdSense lo solicite.
+- [x] Cada herramienta con instrucciones, pasos, FAQ, casos de uso y advertencias de uso.
+- [x] Metadatos base: título, descripción, canonical absoluto, robots, Open Graph/Twitter y JSON-LD básico.
+- [x] Placeholders de anuncios ocultos antes del estado Ready; la estructura queda lista para bloques reales.
+- [x] Diseño responsive revisado en escritorio y móvil de prueba; sin desbordamiento horizontal en las páginas muestreadas.
+- [x] `sitemap.xml` creado y referenciado desde `robots.txt`; 13 URLs válidas.
+- [x] Propiedad de Search Console verificada con archivo HTML; conservar `google92c0344af1543025.html`.
+- [x] Sitemap procesado correctamente por Search Console: 13 páginas descubiertas; indexación final pendiente de Google.
+- [ ] Completar tareas de perfil de AdSense (datos personales, pago, teléfono, impuestos, según aparezcan).
+- [ ] Insertar el código real de verificación/AdSense en el `<head>` de las 13 páginas públicas.
+- [ ] Crear `ads.txt` en la raíz con el publisher ID real que muestre el panel; no usar IDs de ejemplo.
+- [ ] Confirmar en “Indexación → Páginas” que las páginas principales empiecen a aparecer indexadas.
+- [ ] Después de verificar código y `ads.txt`, pulsar Verify y Request review en AdSense.
 
 ## Orden de fases
 

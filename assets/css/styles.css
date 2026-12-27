@@ -139,10 +139,22 @@ details.faq{background:var(--card);border:1px solid var(--line);border-radius:12
 details.faq summary{font-weight:600;cursor:pointer;font-family:var(--font-head)}
 details.faq p{color:var(--muted);font-size:.92rem;margin:10px 0 0}
 .related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-/* Anuncios reservados */
-.ad-slot{margin:26px auto;max-width:720px;border:1.5px dashed var(--ad-border);border-radius:12px;background:var(--ad-bg);color:var(--ad-muted);text-align:center;padding:18px 14px}
-.ad-slot .tag{display:inline-block;background:var(--surface-subtle);border-radius:999px;padding:3px 12px;font-weight:600;font-size:.8rem}
-.ad-slot small{display:block;margin-top:6px;color:var(--ad-muted);font-size:.78rem;opacity:.85}
+/* Espacios reservados: ocultos antes de la aprobación de AdSense.
+   Después de Ready se usa body.ads-ready o se sustituyen por bloques reales. */
+.ad-slot{display:none}
+body.ads-ready .ad-slot{display:block;margin:26px auto;max-width:720px;border:1.5px dashed var(--ad-border);border-radius:12px;background:var(--ad-bg);color:var(--ad-muted);text-align:center;padding:18px 14px}
+body.ads-ready .ad-slot .tag{display:inline-block;background:var(--surface-subtle);border-radius:999px;padding:3px 12px;font-weight:600;font-size:.8rem}
+body.ads-ready .ad-slot small{display:block;margin-top:6px;color:var(--ad-muted);font-size:.78rem;opacity:.85}
+/* Contenido editorial de apoyo a herramientas */
+.content-copy{max-width:920px}
+.content-copy p{color:var(--muted)}
+.copy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.copy-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.copy-card h3{font-size:15px;margin:0 0 8px}
+.copy-card p{font-size:.9rem;margin:0;color:var(--muted)}
+ul.tips{margin:14px 0 0;padding-left:20px;color:var(--muted)}
+ul.tips li{margin:8px 0}
+@media(max-width:960px){.copy-grid{grid-template-columns:1fr}}
 /* Footer */
 footer.site{margin-top:44px;background:var(--footer-bg);color:var(--footer-muted);padding:34px 0 90px}
 .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
