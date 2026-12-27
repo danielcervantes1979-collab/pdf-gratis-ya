@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://pdf-gratis-ya.vercel.app/sitemap.xml

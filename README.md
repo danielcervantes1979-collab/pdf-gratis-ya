@@ -19,7 +19,8 @@ raíz del repositorio/
 ├── index.html                     # Inicio (hub de herramientas + FAQ + espacios de anuncio)
 ├── favicon.svg                    # Ícono del sitio
 ├── vercel.json                    # Encabezados de caché para assets (Vercel)
-├── robots.txt                     # Permiso de rastreo para buscadores
+├── robots.txt                     # Permiso de rastreo y referencia al sitemap
+├── sitemap.xml                    # Mapa de la página de inicio, 8 herramientas y 4 páginas legales
 ├── assets/
 │   ├── css/styles.css             # Sistema de diseño (tokens Stitch)
 │   └── js/
@@ -86,13 +87,14 @@ Reglas: bloque manual responsivo; nada dentro del panel de trabajo ni junto al b
 
 ## Checklist previo a AdSense
 
-- [ ] HTTPS activo (lo da Vercel) y navegación sin enlaces rotos.
-- [ ] Páginas de Privacidad, Términos, Contacto y Sobre nosotros enlazadas del pie.
-- [ ] Política menciona cookies de Google AdSense/DoubleClick.
-- [ ] Banner de cookies funcional (acepta y recuerda la elección).
-- [ ] Cada herramienta con instrucciones, pasos y FAQ reales.
-- [ ] Diseño responsive revisado en móvil.
-- [ ] Search Console conectado y páginas enviadas al índice.
+- [x] HTTPS activo (lo da Vercel) y navegación sin enlaces rotos.
+- [x] Páginas de Privacidad, Términos, Contacto y Sobre nosotros enlazadas del pie.
+- [x] Política menciona cookies de Google AdSense/DoubleClick.
+- [x] Banner de cookies funcional (acepta y recuerda la elección).
+- [x] Cada herramienta con instrucciones, pasos y FAQ reales.
+- [x] Diseño responsive revisado en escritorio; prueba física de celular pendiente.
+- [x] `sitemap.xml` creado y referenciado desde `robots.txt`; falta conectar Search Console.
+- [ ] Search Console conectado y mapa enviado al índice.
 - [ ] Código de verificación de AdSense en el encabezado; bloques de anuncios después de la aprobación.
 
 ## Orden de fases
